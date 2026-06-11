@@ -16,49 +16,74 @@ function CameraRig() {
   const { camera } = useThree()
   
   useGSAP(() => {
-    // 1. Hero Dive
-    gsap.to(camera.position, {
-      scrollTrigger: {
-        trigger: "#hero-section",
-        start: "top top",
-        end: "bottom top",
-        scrub: 1,
-      },
-      z: -10, y: 0, ease: "power1.inOut"
-    })
-    
-    gsap.to(camera.rotation, {
-      scrollTrigger: {
-        trigger: "#hero-section",
-        start: "top top",
-        end: "bottom top",
-        scrub: 1,
-      },
-      x: 0, ease: "power1.inOut"
+    const mm = gsap.matchMedia()
+
+    mm.add("(min-width: 1025px)", () => {
+      // Unified timeline mapped to the overall scroll height (950vh) of the main layout container
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "main",
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1,
+        }
+      })
+
+      // Hero section (0 to 2): camera zooms forward from z: 12 to z: -10, and aligns x rotation to 0
+      tl.to(camera.position, { z: -10, y: 0, ease: "power1.inOut", duration: 2 }, 0)
+      tl.to(camera.rotation, { x: 0, ease: "power1.inOut", duration: 2 }, 0)
+
+      // About (2 to 4) & Skills (4 to 6): camera remains static at x: 0, z: -10
+
+      // Transition into Projects (6 to 7): camera pans right to x: 15
+      tl.to(camera.position, { x: 15, ease: "power1.inOut", duration: 1 }, 6)
+
+      // Projects (7 to 8.5): camera remains static at x: 15
+
+      // Transition into Contact (8.5 to 9.5): camera pans right to x: 30
+      tl.to(camera.position, { x: 30, ease: "power1.inOut", duration: 1 }, 8.5)
     })
 
-    // 2. Pan right to Projects
-    gsap.to(camera.position, {
-      scrollTrigger: {
-        trigger: "#projects-section",
-        start: "top bottom",
-        end: "top top",
-        scrub: 1,
-      },
-      x: 15, ease: "power1.inOut"
+    mm.add("(max-width: 1024px)", () => {
+      // On mobile, transition the camera x/z position based on sections coming into view
+      // Hero to About
+      gsap.to(camera.position, {
+        scrollTrigger: {
+          trigger: "#about-section",
+          start: "top bottom",
+          end: "top center",
+          scrub: true,
+        },
+        z: -8,
+        y: 0,
+      })
+
+      // About to Projects
+      gsap.to(camera.position, {
+        scrollTrigger: {
+          trigger: "#projects-section",
+          start: "top bottom",
+          end: "top center",
+          scrub: true,
+        },
+        x: 15,
+        z: -12,
+      })
+
+      // Projects to Contact
+      gsap.to(camera.position, {
+        scrollTrigger: {
+          trigger: "#contact-section",
+          start: "top bottom",
+          end: "top center",
+          scrub: true,
+        },
+        x: 30,
+        z: -12,
+      })
     })
 
-    // 3. Pan right to Contact
-    gsap.to(camera.position, {
-      scrollTrigger: {
-        trigger: "#contact-section",
-        start: "top bottom",
-        end: "top top",
-        scrub: 1,
-      },
-      x: 30, ease: "power1.inOut"
-    })
-
+    return () => mm.revert()
   }, { dependencies: [camera] })
 
   return null
@@ -136,10 +161,27 @@ function MernCube() {
     
     // Rotate the whole group slowly while exploded
     if (groupRef.current) tl.to(groupRef.current.rotation, { y: Math.PI * 2, x: Math.PI / 2, ease: "none" }, 0)
+
+    // Scale up from 0 to 1 as about-section enters the viewport
+    if (groupRef.current) {
+      gsap.fromTo(groupRef.current.scale,
+        { x: 0, y: 0, z: 0 },
+        {
+          scrollTrigger: {
+            trigger: "#about-section",
+            start: "top bottom",
+            end: "top center",
+            scrub: 1,
+          },
+          x: 1, y: 1, z: 1,
+          ease: "power2.out",
+        }
+      )
+    }
   })
 
   return (
-    <group ref={groupRef} position={[0, 0, -18]}>
+    <group ref={groupRef} position={[0, 0, -18]} scale={[0, 0, 0]}>
       <mesh ref={mRef} position={[-0.5, 0.5, 0.5]}>
         <boxGeometry args={[1, 1, 1]} />
         <meshPhysicalMaterial color="#4CAF50" emissive="#4CAF50" emissiveIntensity={0.5} transmission={0.5} roughness={0.1} thickness={1} />
@@ -171,8 +213,26 @@ function ProjectGallery() {
     }
   })
 
+  useGSAP(() => {
+    if (groupRef.current) {
+      gsap.fromTo(groupRef.current.scale,
+        { x: 0, y: 0, z: 0 },
+        {
+          scrollTrigger: {
+            trigger: "#projects-section",
+            start: "top bottom",
+            end: "top center",
+            scrub: 1,
+          },
+          x: 1, y: 1, z: 1,
+          ease: "power2.out",
+        }
+      )
+    }
+  })
+
   return (
-    <group ref={groupRef} position={[15, -1, -15]}>
+    <group ref={groupRef} position={[15, -1, -15]} scale={[0, 0, 0]}>
       <mesh position={[-4, 0, 0]}>
         <cylinderGeometry args={[1, 1.2, 0.2, 32]} />
         <meshPhysicalMaterial color="#111111" emissive="#0070f3" emissiveIntensity={0.2} transmission={0.9} roughness={0.2} />
@@ -200,8 +260,26 @@ function ContactEnvelope() {
     }
   })
 
+  useGSAP(() => {
+    if (envelopeRef.current) {
+      gsap.fromTo(envelopeRef.current.scale,
+        { x: 0, y: 0, z: 0 },
+        {
+          scrollTrigger: {
+            trigger: "#contact-section",
+            start: "top bottom",
+            end: "top center",
+            scrub: 1,
+          },
+          x: 1, y: 1, z: 1,
+          ease: "power2.out",
+        }
+      )
+    }
+  })
+
   return (
-    <mesh ref={envelopeRef} position={[30, 0, -15]}>
+    <mesh ref={envelopeRef} position={[30, 0, -15]} scale={[0, 0, 0]}>
       <boxGeometry args={[3, 2, 0.2]} />
       <meshPhysicalMaterial 
         color="#bb86fc" 
