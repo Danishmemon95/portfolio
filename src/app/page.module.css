@@ -49,18 +49,17 @@
 }
 
 .logo {
-  font-family: var(--font-heading);
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  background: var(--gradient-primary);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  font-family: var(--font-inter);
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: #fff;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+.logo strong {
+  font-weight: 600;
 }
 
 .navLinks {
@@ -88,7 +87,7 @@
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--gradient-primary);
+  background: #fff;
   transition: width 0.3s ease;
 }
 
@@ -97,23 +96,19 @@
 }
 
 .navCta {
-  padding: 0.7rem 1.5rem;
+  padding: 0.6rem 1.6rem;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #3f424e;
+  border: none;
   color: #fff;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .navCta:hover {
-  background: #fff;
-  color: #050505;
-  border-color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+  background: #4f5361;
 }
 
 /* Asymmetric Hero Layout */
@@ -134,29 +129,27 @@
   align-items: flex-start;
 }
 
-.heroBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 0.6rem 1.2rem;
-  border-radius: 99px;
+.heroSubheading {
+  font-family: var(--font-inter);
   font-size: 0.85rem;
-  color: #fff;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  backdrop-filter: blur(10px);
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.heroSubheading span {
+  color: #fff;
 }
 
 .heroTitle {
-  font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  font-family: var(--font-inter);
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   color: #fff;
-  margin: 1.5rem 0;
+  margin-bottom: 1.5rem;
 }
 
 .heroSubtitle {

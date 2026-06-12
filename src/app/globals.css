@@ -1,23 +1,21 @@
 :root {
-  --background: #050505; /* Deep Black */
-  --foreground: #ffffff;
-  --text-secondary: #a0a0a0;
-  --glass-surface: rgba(10, 10, 10, 0.45);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-shadow: rgba(0, 0, 0, 0.6);
-  --accent-light: #00f2fe;
-  --accent-purple: #bb86fc;
+  --background: #181b21; /* Clean Dark Charcoal */
+  --foreground: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --glass-surface: rgba(30, 33, 40, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-shadow: rgba(0, 0, 0, 0.4);
   
   /* Premium Palette */
-  --accent-cyan: #00f2fe;
-  --accent-blue: #0070f3;
-  --accent-indigo: #6366f1;
-  --accent-violet: #8b5cf6;
-  --accent-pink: #ec4899;
+  --accent-cyan: #00e5ff;
+  --accent-blue: #007aff;
+  --accent-indigo: #5e5ce6;
+  --accent-violet: #bf5af2;
+  --accent-pink: #ff375f;
   
-  --gradient-primary: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-indigo) 50%, var(--accent-violet) 100%);
-  --gradient-secondary: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-pink) 100%);
-  --gradient-dark: linear-gradient(180deg, rgba(20, 20, 20, 0.6) 0%, rgba(10, 10, 10, 0.85) 100%);
+  --gradient-primary: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+  --gradient-secondary: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-indigo) 100%);
+  --gradient-dark: linear-gradient(180deg, rgba(24, 27, 33, 0.6) 0%, rgba(20, 22, 28, 0.85) 100%);
   --font-heading: var(--font-heading), var(--font-inter), sans-serif;
 }
 

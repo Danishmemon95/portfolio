@@ -205,31 +205,18 @@ export default function Home() {
       {/* Floating Glass Header */}
       <header className={styles.navbar}>
         <div className={styles.logo}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <defs>
-              <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                <stop stopColor="var(--accent-cyan)"/>
-                <stop offset="0.5" stopColor="var(--accent-indigo)"/>
-                <stop offset="1" stopColor="var(--accent-violet)"/>
-              </linearGradient>
-            </defs>
-          </svg>
-          <span>DANISH LOYA</span>
+          <span>D/L</span> <strong>DANISH LOYA</strong>
         </div>
         <nav className={styles.navLinks}>
-          <a href="#hero-section" className={styles.navLink}>Home</a>
+          <a href="#hero-section" className={styles.navLink}>Work</a>
+          <a href="#services-section" className={styles.navLink}>Services</a>
           <a href="#about-section" className={styles.navLink}>About</a>
-          <a href="#skills-section" className={styles.navLink}>Skills</a>
-          <a href="#projects-section" className={styles.navLink}>Projects</a>
           <a href="#contact-section" className={styles.navLink}>Contact</a>
         </nav>
         <button className={styles.navCta} onClick={() => {
           document.getElementById('contact-section')?.scrollIntoView({ behavior: 'smooth' });
         }}>
-          Let's Talk
+          Sign Up
         </button>
         <button className={styles.hamburger} onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
           <span className={`${styles.burgerLine} ${menuOpen ? styles.line1Open : ''}`}></span>
@@ -267,59 +254,27 @@ export default function Home() {
               
               {/* Left Column: Headline and Actions */}
               <div className={`${styles.heroContent} hero-left-col`}>
-                <div className={styles.heroBadge}>
-                  <span className="pulsing-dot"></span>
-                  <span>Available for custom projects</span>
+                <div className={styles.heroSubheading}>
+                  <span>DANISH LOYA</span> | CREATIVE WEB DEVELOPER
                 </div>
                 <h1 className={styles.heroTitle}>
-                  I build things <br />
-                  <span className="gradient-text">that actually helps</span>
+                  Building High-Performance<br />
+                  Web Experiences.
                 </h1>
                 <p className={styles.heroSubtitle}>
-                  I engineer high-performance web applications, combining robust server architectures with modern, interactive user interfaces.
+                  Premium code, sophisticated design, and seamless functionality for modern brands.
                 </p>
                 <div className={styles.btnGroup}>
                   <button className={styles.primaryBtn} onClick={() => {
                     document.getElementById('projects-section')?.scrollIntoView({ behavior: 'smooth' });
                   }}>
-                    Explore Work
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M5 12H19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      <path d="M12 5L19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </button>
-                  <button className={styles.secondaryBtn} onClick={() => {
-                    document.getElementById('skills-section')?.scrollIntoView({ behavior: 'smooth' });
-                  }}>
-                    My Tech Stack
+                    View Projects
                   </button>
                 </div>
               </div>
 
-              {/* Right Column: Credentials Panel */}
-              <div className={`${styles.statsCard} glass-card hero-right-col`}>
-                <div className={styles.statsTitle}>
-                  <span>ARCHITECT LOGS</span>
-                  <span className={styles.statsPulse}></span>
-                </div>
-                <div className={styles.statsList}>
-                  <div className={styles.statsItem}>
-                    <span className={styles.statsNum}>01 / DATA LAYER</span>
-                    <span className={styles.statsLabel}>MongoDB & MySQL</span>
-                    <span className={styles.statsDesc}>Designing scalable databases and high-availability schemas with Mongoose and relational modeling.</span>
-                  </div>
-                  <div className={styles.statsItem}>
-                    <span className={styles.statsNum}>02 / ENGINE LAYER</span>
-                    <span className={styles.statsLabel}>Node.js & Express</span>
-                    <span className={styles.statsDesc}>Deploying secure RESTful APIs, JWT authentication gateways, and real-time Socket.io servers.</span>
-                  </div>
-                  <div className={styles.statsItem}>
-                    <span className={styles.statsNum}>03 / CLIENT LAYER</span>
-                    <span className={styles.statsLabel}>React & TypeScript</span>
-                    <span className={styles.statsDesc}>Creating seamless client experiences with React.js, Zustand state management, and Tailwind CSS.</span>
-                  </div>
-                </div>
-              </div>
+              {/* Right Column: Empty to allow 3D object to be visible */}
+              <div className="hero-right-col"></div>
               
             </div>
             
